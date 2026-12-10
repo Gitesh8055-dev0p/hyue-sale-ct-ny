@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYUE Christmas theme · design review</title>
+<meta name="claude:search" content="A design review page for a Christmas sale theme on a cosmetics store. It stacks four working prototypes in frames: the homepage with ornaments and a countdown, three first-screen variations, a Christmas collection page, and a cart drawer with a free-gift progress bar. Dark red, gold and cream styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crim:#9d2035;--wine:#5a0d1b;--ink:#1d1718;--mute:#6f6466;--line:#ece4e2;--bg:#faf7f6;--gold:#d6b26a;--sans:"Jost",Arial,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 28px;overflow-x:auto;scrollbar-width:none}
+.tb b{font-weight:600;letter-spacing:.18em;font-size:13px;color:var(--wine);white-space:nowrap}
+.tb nav{display:flex;gap:6px}
+.tb nav a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;color:var(--mute)}
+.tb nav a:hover,.tb nav a.on{background:#f4e9e7;color:var(--wine)}
+
+/* intro */
+.intro{position:relative;overflow:hidden;color:#f3e0ae;
+  background:radial-gradient(70% 90% at 50% 0%,rgba(150,28,48,.6),transparent 62%),radial-gradient(120% 120% at 50% 35%,#5a0c1a 0%,#2e060e 52%,#0f0306 100%)}
+.intro-in{max-width:1240px;margin:0 auto;padding:52px 28px 44px}
+.kick{font-size:12px;letter-spacing:.32em;color:var(--gold)}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,62px);line-height:1.05;margin:14px 0 14px;
+  background:linear-gradient(180deg,#fbeec9 0%,#e4c27f 55%,#b58b45 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p.lead{max-width:44em;font-size:17px;font-weight:300;color:rgba(246,230,200,.85)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:13px;color:rgba(246,230,200,.65)}
+.meta span b{color:#f6e3c4;font-weight:500}
+.toc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:38px}
+.toc a{display:block;text-decoration:none;padding:18px 18px 20px;border:1px solid rgba(214,178,106,.35);border-radius:4px;background:rgba(255,255,255,.03);transition:background .25s,border-color .25s}
+.toc a:hover{background:rgba(255,255,255,.07);border-color:rgba(214,178,106,.7)}
+.toc i{font-style:normal;font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+.toc strong{display:block;font-weight:500;font-size:16px;color:#f6e3c4;margin-top:8px}
+.toc span{display:block;font-size:13px;color:rgba(246,230,200,.6);margin-top:4px}
+@media (max-width:860px){.toc{grid-template-columns:1fr 1fr}}
+
+/* sections */
+.sec{max-width:1240px;margin:0 auto;padding:60px 28px 10px}
+.sec:last-of-type{padding-bottom:80px}
+.sh{display:flex;align-items:baseline;gap:18px;padding-bottom:18px}
+.sh i{font-style:normal;font-family:var(--serif);font-size:46px;color:var(--crim);line-height:1}
+.sh h2{font-weight:500;font-size:28px;letter-spacing:.005em}
+.sh .file{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.brief{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;margin:26px 0 26px}
+.brief h3{font-size:11.5px;letter-spacing:.24em;font-weight:500;color:var(--crim);margin-bottom:10px}
+.brief p,.brief li{font-size:14.5px;color:#3b3133}
+.brief ul{list-style:none}
+.brief li{position:relative;padding-left:16px;margin-bottom:7px}
+.brief li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+.brief .ask li::before{background:var(--crim)}
+@media (max-width:900px){.brief{grid-template-columns:1fr}}
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
+.vars div{border:1px solid var(--line);background:#fff;border-radius:4px;padding:14px 16px}
+.vars b{display:block;font-weight:500;font-size:15px}
+.vars span{font-size:13.5px;color:var(--mute)}
+.vars .pick{border-color:var(--crim);box-shadow:0 0 0 1px var(--crim)}
+.vars .pick b::after{content:"Linked view";margin-left:8px;font-size:10.5px;letter-spacing:.14em;color:#fff;background:var(--crim);padding:2px 7px;border-radius:2px;vertical-align:2px}
+@media (max-width:900px){.vars{grid-template-columns:1fr}}
+
+/* viewer */
+.viewer{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(40,10,15,.08)}
+.vbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fcfafa;font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e3d9d7}
+.vbar .hint{flex:1}
+.vbar a,.vbar button{font:inherit;font-size:13px;text-decoration:none;border:1px solid #ddd2d0;background:#fff;color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.vbar a:hover,.vbar button:hover{border-color:var(--crim);color:var(--crim)}
+.viewer iframe{display:block;width:100%;height:880px;border:0;background:#e9e4e1}
+
+/* open points */
+.open{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.open div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.open b{display:block;font-weight:500;margin-bottom:4px}
+.open span{font-size:14px;color:var(--mute)}
+.open .tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;padding:2px 8px;border-radius:2px;margin-bottom:8px}
+.t-dec{background:#f6e9e7;color:var(--crim)}.t-data{background:#f3efe4;color:#7d6130}.t-dev{background:#eaf0ec;color:#3d6b4c}
+@media (max-width:900px){.open{grid-template-columns:1fr}}
+footer{display:none;max-width:1240px;margin:0 auto;padding:50px 28px 70px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<div class="tb"><div class="tb-in"><b>HYUE · CHRISTMAS</b>
+  <nav id="nav"><a href="#homepage">1 Homepage</a><a href="#firstfold">2 First fold variations</a><a href="#collection">3 Christmas collection</a><a href="#product">4 Product page</a><a href="#cart">5 Cart milestone</a></nav></div></div>
+
+<header class="intro"><div class="intro-in">
+  <p class="kick">DESIGN REVIEW · CHRISTMAS THEME FOR HYUE.IN</p>
+  <h1>The Christmas Sale, across the store</h1>
+  <div class="toc">
+    <a href="#homepage"><i>1</i><strong>Homepage</strong></a>
+    <a href="#firstfold"><i>2</i><strong>First fold variations</strong></a>
+    <a href="#collection"><i>3</i><strong>Christmas collection</strong></a>
+    <a href="#product"><i>4</i><strong>Product page</strong></a>
+    <a href="#cart"><i>5</i><strong>Cart milestone</strong></a>
+  </div>
+</div></header>
+
+<!-- 1 -->
+<section class="sec" id="homepage">
+  <div class="sh"><i>1</i><h2>Homepage</h2></div>
+  <div class="viewer"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span><span class="hint"></span></div>
+    <iframe src="home.html" title="Homepage prototype" loading="lazy"></iframe></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="firstfold">
+  <div class="sh"><i>2</i><h2>First fold variations</h2></div>
+  <div class="viewer"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span><span class="hint"></span></div>
+    <iframe src="firstfold.html#v3" title="First fold variations" loading="lazy"></iframe></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="collection">
+  <div class="sh"><i>3</i><h2>Christmas collection page</h2></div>
+  <div class="viewer"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span><span class="hint"></span></div>
+    <iframe src="collection.html" title="Christmas collection page" loading="lazy"></iframe></div>
+</section>
+
+<!-- 4 product -->
+<section class="sec" id="product">
+  <div class="sh"><i>4</i><h2>Product page</h2></div>
+  <div class="viewer"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span><span class="hint"></span></div>
+    <iframe src="product.html" title="Product page" loading="lazy"></iframe></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="cart">
+  <div class="sh"><i>5</i><h2>Cart milestone</h2></div>
+  <div class="viewer"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span><span class="hint"></span><button id="replay">Restart cart demo</button></div>
+    <iframe id="cartF" src="cart.html" title="Cart milestone demo" loading="lazy"></iframe></div>
+</section>
+
+<script>{
+document.getElementById('replay').onclick=()=>{const f=document.getElementById('cartF');f.src='about:blank';setTimeout(()=>f.src='cart.html',60);};
+const secs=[...document.querySelectorAll('.sec')],links=[...document.querySelectorAll('#nav a')];
+addEventListener('scroll',()=>{let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id;});links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));},{passive:true});
+}</script>
+</body>
+</html>
